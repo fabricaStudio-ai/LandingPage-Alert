@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-brand-purple: #6d28d9;
+  --color-brand-dark: #0a0a0a;
+  --color-brand-deep: #050505;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-deep text-white antialiased selection:bg-brand-purple/30;
+  }
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-br from-white via-white to-white/50;
+}
+
+.purple-glow {
+  @apply relative;
+}
+
+.purple-glow::after {
+  content: '';
+  @apply absolute -z-10 blur-[120px] rounded-full bg-brand-purple/20;
+  inset: -20%;
+}
